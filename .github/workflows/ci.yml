@@ -27,10 +27,29 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Architecture rules
+        run: npm run lint:architecture
+
       - name: Run tests
         run: npm test
 
-      # TODO C3 — ajouter une étape « Architecture rules » qui lance npm run lint:architecture
+  # Job 2 : fabriquer l'image Docker et vérifier qu'elle démarre
+  docker:
+    runs-on: ubuntu-latest
+    needs: test # ne démarre que si le job « test » est vert
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
 
-  # TODO C4 — un 2e job « docker » qui ne démarre que si « test » est vert (needs: test),
-  # construit l'image, lance un conteneur et appelle http://localhost:3000/health
+      - name: Build the image
+        run: docker build -t docuflow .
+
+      - name: Start the container
+        run: docker run -d --name docuflow -p 3000:3000 docuflow
+
+      - name: Smoke test
+        run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000/health
+
+      - name: Show container logs if something failed
+        if: failure()
+        run: docker logs docuflow
