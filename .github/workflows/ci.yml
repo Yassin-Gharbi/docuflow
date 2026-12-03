@@ -15,14 +15,20 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      # TODO C2 — complétez les étapes, dans cet ordre :
-      #   1. installer Node 22         → action actions/setup-node@v4 (avec node-version et cache: npm)
-      #   2. installer les dépendances → npm ci
-      #   3. vérifier les types        → npm run typecheck
-      #   4. lancer les tests          → npm test
-      # Exemple d'étape qui lance une commande :
-      #   - name: Install dependencies
-      #     run: npm ci
+      - name: Install Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
 
       # TODO C3 — ajouter une étape « Architecture rules » qui lance npm run lint:architecture
 
