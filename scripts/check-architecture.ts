@@ -20,8 +20,11 @@ const RULES: Rule[] = [
     forbidden: [/^express$/, /^(node:)?fs$/, /\/adapters\//, /\/application\//],
     why: "le domaine est le centre : il ne dépend ni d'un framework, ni du disque, ni des couches extérieures",
   },
-  // TODO C3 : ajouter la règle pour "src/application".
-  // Un cas d'usage n'a le droit d'importer ni express, ni fs, ni un adaptateur (chemin contenant /adapters/).
+  {
+    folder: "src/application",
+    forbidden: [/^express$/, /^(node:)?fs$/, /\/adapters\//],
+    why: "un cas d'usage parle aux ports, jamais directement aux adaptateurs ni à Express",
+  },
 ];
 
 function filesIn(folder: string): string[] {
