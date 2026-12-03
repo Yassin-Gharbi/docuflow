@@ -1,0 +1,31 @@
+### Requêtes de démo (extension VS Code « REST Client », ou copiez-les dans Bruno / Postman)
+
+### Une personne RH dépose le contrat de Hugo
+POST http://localhost:3000/documents
+Content-Type: application/json
+x-user-id: sarah
+
+{
+  "title": "Contrat de travail Hugo Bernard",
+  "department": "hr",
+  "confidential": true,
+  "concernedEmployee": "hugo",
+  "mimeType": "application/pdf",
+  "content": "Contrat à durée indéterminée. Poste : commercial terrain."
+}
+
+### Hugo lit son contrat (remplacez l'id)
+GET http://localhost:3000/documents/REPLACE-WITH-ID
+x-user-id: hugo
+
+### L'administrateur essaie de le lire (403 attendu)
+GET http://localhost:3000/documents/REPLACE-WITH-ID
+x-user-id: admin
+
+### Recherche dans le contenu
+GET http://localhost:3000/documents?q=indeterminee
+x-user-id: sarah
+
+### Journal d'audit (réservé à l'auditrice)
+GET http://localhost:3000/audit
+x-user-id: audrey

@@ -1,0 +1,5 @@
+[
+  { "title": "Contrat Léa Martin (2019)", "department": "hr", "confidential": true, "concernedEmployee": "lea", "mimeType": "application/pdf", "content": "Contrat à durée indéterminée signé en 2019. Poste : assistante commerciale." },
+  { "title": "Procédure notes de frais", "department": "sales", "confidential": false, "mimeType": "text/plain", "content": "Les notes de frais sont envoyées avant le 5 du mois suivant." },
+  { "title": "Archive.zip des anciens dossiers", "department": "sales", "confidential": false, "mimeType": "application/zip", "content": "binaire" }
+]

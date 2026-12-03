@@ -1,0 +1,27 @@
+{
+  "name": "docuflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DocuFlow — architecture workshop (session 3)",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:non-regression": "tsx --test tests/non-regression-api.test.ts",
+    "test:b2": "tsx --test tests/b2-publish.test.ts",
+    "test:b3": "tsx --test tests/b3-wiring.test.ts",
+    "test:b4": "tsx --test tests/b4-notify.test.ts",
+    "lint:architecture": "tsx scripts/check-architecture.ts",
+    "bench": "tsx scripts/bench-payroll.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

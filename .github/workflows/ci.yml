@@ -1,0 +1,30 @@
+# Pipeline d'intégration continue de DocuFlow.
+# Il se lance à chaque push et à chaque pull request.
+# Résultat visible dans l'onglet « Actions » de votre dépôt GitHub.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Job 1 : vérifier le code
+  test:
+    runs-on: ubuntu-latest # une machine Linux fournie gratuitement par GitHub
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      # TODO C2 — complétez les étapes, dans cet ordre :
+      #   1. installer Node 22         → action actions/setup-node@v4 (avec node-version et cache: npm)
+      #   2. installer les dépendances → npm ci
+      #   3. vérifier les types        → npm run typecheck
+      #   4. lancer les tests          → npm test
+      # Exemple d'étape qui lance une commande :
+      #   - name: Install dependencies
+      #     run: npm ci
+
+      # TODO C3 — ajouter une étape « Architecture rules » qui lance npm run lint:architecture
+
+  # TODO C4 — un 2e job « docker » qui ne démarre que si « test » est vert (needs: test),
+  # construit l'image, lance un conteneur et appelle http://localhost:3000/health
